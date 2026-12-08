@@ -1,0 +1,85 @@
+# =====================================================================
+# sietevistas.com — .htaccess
+# =====================================================================
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 1. UN SOLO HOST CANÓNICO: https + sin www
+#    Hoy http:// y https://www. devuelven 200 con el mismo contenido.
+#    Los dos RewriteCond se suman con AND: si el SSL termina en un proxy
+#    (X-Forwarded-Proto: https) no se genera un loop de redirección.
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://sietevistas.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://sietevistas.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 2. COMPRESIÓN
+# ---------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 3. CACHÉ
+#    Lo que tiene hash en el nombre va 1 año inmutable.
+#    Lo que no tiene hash va 30 días.
+#    El HTML siempre se revalida para que un cambio se vea al instante.
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  <FilesMatch "\.(html|php|json|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 4. HEADERS DE SEGURIDAD
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 5. TIPOS MIME
+# ---------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 6. BLOQUEAR ARCHIVOS QUE NO DEBEN SER PÚBLICOS
+# ---------------------------------------------------------------------
+<FilesMatch "^(\.htaccess|README\.md|sietevistas-smtp\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/PRIVATE/
+RedirectMatch 404 ^/vendor/

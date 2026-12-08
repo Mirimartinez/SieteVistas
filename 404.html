@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#211531" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Página no encontrada — Siete Vistas</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <style>
+      @font-face {
+        font-family: Sora;
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url(/fonts/sora-latin.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Instrument Serif";
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/instrument-serif-italic-latin.woff2) format("woff2");
+      }
+      * { margin: 0; box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        background: #1c1426;
+        color: #fff;
+        font-family: Sora, system-ui, sans-serif;
+        text-align: center;
+      }
+      .wrap { max-width: 560px; }
+      .logo { width: 200px; height: auto; margin: 0 auto 44px; display: block; }
+      .code {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(72px, 18vw, 130px);
+        line-height: 1;
+        color: #f2d653;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 34px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin: 18px 0 14px;
+      }
+      p {
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .actions { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 26px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .primary { background: #f2d653; color: #2b1c3d; }
+      .primary:hover { background: #fff; }
+      .secondary { color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+      .secondary:hover { background: rgba(255, 255, 255, 0.08); }
+      a:focus-visible { outline: 2px solid #f2d653; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a href="/" aria-label="Siete Vistas — volver al inicio">
+        <img class="logo" src="/media/sietevistas-logo-light-310w.webp" width="310" height="37" alt="Siete Vistas" />
+      </a>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>Esta página no existe.</h1>
+      <p>Puede que el link haya cambiado o que hayas escrito mal la dirección. Desde la home llegás a todo lo demás.</p>
+      <div class="actions">
+        <a class="primary" href="/">Volver al inicio</a>
+        <a class="secondary" href="/#contacto">Hablemos</a>
+      </div>
+    </div>
+  </body>
+</html>

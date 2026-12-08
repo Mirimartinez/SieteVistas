@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /contact.php
+Disallow: /PRIVATE/
+Disallow: /vendor/
+
+Sitemap: https://sietevistas.com/sitemap.xml

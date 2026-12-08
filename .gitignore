@@ -1,0 +1,13 @@
+# Credenciales: nunca al repositorio
+PRIVATE/sietevistas-smtp.php
+private/
+*.smtp.php
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Herramientas
+node_modules/
+lighthouse-*/
