@@ -19,6 +19,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # El action sincroniza solo lo que él mismo subió: lo que ya estaba
+      # en el servidor de antes (restos de Manus, el zip, assets viejos)
+      # hay que borrarlo explícitamente. Es idempotente: si no existe,
+      # no pasa nada.
+      - name: Limpiar archivos viejos del servidor
+        continue-on-error: true
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y lftp >/dev/null 2>&1 || true
+          lftp -c "
+            set ftp:ssl-force yes;
+            set ftp:ssl-protect-data yes;
+            set ssl:verify-certificate no;
+            open -u '$FTP_USERNAME','$FTP_PASSWORD' '$FTP_SERVER';
+            cd public_html;
+            rm -rf __manus__; rm -rf api;
+            rm -f manus-routes.json;
+            rm -f SieteVistas-DonWeb-Ferozo.zip;
+            rm -f assets/index-C2AxOQH3.js;
+            rm -f assets/index-BCly50KC.css;
+            bye" || true
+          echo "Limpieza terminada"
+
       - name: Subir a public_html por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
