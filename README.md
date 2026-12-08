@@ -26,11 +26,27 @@ PRIVATE/                plantilla de configuración SMTP (sin credenciales)
 
 ## Deploy
 
-1. Subir todo el contenido a `public_html`, **menos** `PRIVATE/`, `README.md` y `.gitignore`.
-2. El archivo de configuración SMTP va **un nivel arriba** de `public_html`:
+### Automático (GitHub Actions)
+
+`.github/workflows/deploy.yml` sube el sitio por FTP cada vez que se lanza. Para activarlo:
+
+1. GitHub → Settings → Secrets and variables → Actions → **New repository secret**:
+   - `FTP_SERVER` = `ftp.sietevistas.com`
+   - `FTP_USERNAME` = usuario FTP de Ferozo
+   - `FTP_PASSWORD` = contraseña FTP de Ferozo
+2. Pestaña **Actions** → "Deploy a DonWeb" → **Run workflow**.
+3. Si funciona, descomentar el bloque `push:` del workflow para que cada push a `main` deploye solo.
+
+El action sincroniza: sube lo nuevo, actualiza lo cambiado y **borra del servidor lo que ya no está en el repo**. Eso es lo que limpia los archivos viejos. Si el hosting rechaza FTPS, cambiar `protocol: ftps` por `protocol: ftp`.
+
+### Manual
+
+1. Borrar en `public_html`: `/__manus__/`, `/api/`, `/manus-routes.json`, `/SieteVistas-DonWeb-Ferozo.zip` y los assets viejos (`index-C2AxOQH3.js`, `index-BCly50KC.css`).
+2. Subir todo el contenido del repo a `public_html`, **menos** `PRIVATE/`, `README.md`, `.gitignore` y `.github/`.
+3. El archivo de configuración SMTP va **un nivel arriba** de `public_html`:
    `../private/sietevistas-smtp.php` (copiar desde `PRIVATE/sietevistas-smtp.example.php`).
-3. `.htaccess` necesita que `AllowOverride` esté habilitado (en Ferozo lo está por defecto).
-4. Si algún cambio no se ve, es el HTML en caché del navegador: los assets tienen hash en el nombre y se actualizan solos, el HTML no.
+4. `.htaccess` necesita que `AllowOverride` esté habilitado (en Ferozo lo está por defecto).
+5. Si algún cambio no se ve, es el HTML en caché del navegador: los assets tienen hash en el nombre y se actualizan solos, el HTML no.
 
 ## Convención de assets
 

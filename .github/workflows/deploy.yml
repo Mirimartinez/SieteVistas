@@ -1,0 +1,45 @@
+name: Deploy a DonWeb
+
+# Se puede lanzar a mano desde la pestaña Actions ("Run workflow").
+# Cuando confirmes que funciona, descomentá el bloque "push" para que
+# cada push a main suba el sitio solo.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+concurrency:
+  group: deploy-donweb
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Subir a public_html por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          # Si el hosting rechaza FTPS, cambiá esto por: ftp
+          protocol: ftps
+          # Ojo: esto es relativo a la carpeta del usuario FTP.
+          # En Ferozo el sitio vive en public_html/
+          server-dir: public_html/
+          # Sincroniza: sube lo nuevo, actualiza lo cambiado y BORRA del
+          # servidor lo que ya no está en el repo (los archivos de Manus,
+          # los assets viejos, el zip, etc.).
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            PRIVATE/**
+            README.md
+            .gitignore
+            .gitkeep
